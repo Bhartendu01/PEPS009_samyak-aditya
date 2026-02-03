@@ -1,0 +1,74 @@
+<-- answer of question 1-->
+
+<button id="btn">Click the button</button>
+<p id="count">count: 0</p>
+
+<script>
+(function () {
+  const btn = document.getElementById("btn");
+  const countEl = document.getElementById("count");
+
+  function Counter() {
+    let count = 0;
+    let isincreaded = false;
+
+    return function () {
+      if (isincreased) return;
+
+      count++;
+      countEl.textContent = count;
+      isincreased = true;
+
+      setTimeout(() => {
+        isincreased = false;
+      }, 1000);
+    };
+  }
+
+  const throttledClick = Counter();
+  btn.addEventListener("click", throttledClick);
+})();
+</script>
+
+
+
+<--- answer of question 2--->
+
+const textArea =document.getElementById('text');
+const charCount =document.getElementById('char-count');
+textArea.addEventListener('input',countCharacters);
+
+
+function countCharacters() {
+  const text = textArea.value;
+  const charCount = text.length;
+
+  charCount.textContent = `0 / 100`;
+
+  if (charCount >= 100) {
+    charCount.style.color = 'red';
+  } else {
+    charCount.style.color = '';
+  }
+}
+
+textArea.addEventListener('input',
+clearCharacters);
+
+function clearCharacters() {
+  textArea.value = '';
+  charCount.textContent = `0 / 100`;
+}
+
+
+<--- answer of question 3 --->
+
+function once(fn) {
+  let called = false;
+  return function executor() {
+    if (!called) {
+      fn.apply(this, arguments);
+      called = true;
+    }
+  }
+}
